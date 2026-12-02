@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050b4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Scripture Quiz">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Scripture Jeopardy-Style Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>SCRIPTURE QUIZ</h1>
+  <div class="scorebar">
+    <div>Score: <span id="score" class="money">$0</span></div>
+    <div>Best: <span id="best" class="money">$0</span></div>
+    <button id="restart" class="small">New game</button>
+  </div>
+</header>
+
+<main id="board" aria-label="Game board"></main>
+
+<section id="end" class="overlay hidden">
+  <div class="card">
+    <h2>Game over</h2>
+    <p>Final score: <b id="final" class="money"></b></p>
+    <p id="summary"></p>
+    <button id="again">Play again</button>
+  </div>
+</section>
+
+<section id="modal" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="card clue-card">
+    <div id="meta" class="meta"></div>
+    <div id="dd" class="dd hidden">
+      <h2>DAILY DOUBLE!</h2>
+      <label>Wager (max <span id="maxwager"></span>):
+        <input id="wager" type="number" min="5" step="5">
+      </label>
+      <button id="wagerbtn">Lock in</button>
+    </div>
+    <p id="clue" class="clue"></p>
+    <div id="answer" class="answer hidden">
+      <p id="response"></p>
+      <a id="srclink" target="_blank" rel="noopener"></a>
+    </div>
+    <div class="actions">
+      <button id="reveal">Reveal answer (Space)</button>
+      <button id="right" class="good hidden">I got it (Y)</button>
+      <button id="wrong" class="bad hidden">I missed it (N)</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Unofficial fan project, not affiliated with <i>Jeopardy!</i> or jw.org. Clues are short summaries of facts from
+  <a href="https://www.jw.org/en/library/books/Insight-on-the-Scriptures/" target="_blank" rel="noopener">Insight on the Scriptures</a>;
+  each answer links to its source entry.
+</footer>
+
+<script src="clues.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
