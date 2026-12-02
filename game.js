@@ -53,6 +53,7 @@ function openClue(col, row) {
   $("right").classList.add("hidden");
   $("wrong").classList.add("hidden");
   GameAudio.unlock();
+  showArt(col);
   if (isDD) {
     GameAudio.dailyDouble();
     const max = Math.max(state.score, 1000);
@@ -70,6 +71,22 @@ function openClue(col, row) {
     $("reveal").classList.remove("hidden");
   }
   $("modal").classList.remove("hidden");
+}
+
+// Show a random illustration matching the category; hide the banner if the image can't load.
+function showArt(col) {
+  const pool = (typeof IMAGES !== "undefined" && IMAGES[col]) || [];
+  const fig = $("art"), img = $("artimg");
+  fig.classList.add("hidden");
+  if (!pool.length) return;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  img.onload = () => fig.classList.remove("hidden");
+  img.onerror = () => fig.classList.add("hidden");
+  img.alt = pick.title;
+  img.src = pick.url;
+  const l = $("artlink");
+  l.href = pick.page;
+  l.textContent = "Illustration: " + pick.title + " (My Book of Bible Stories, jw.org)";
 }
 
 function lockWager() {

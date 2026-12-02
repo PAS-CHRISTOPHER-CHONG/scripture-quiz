@@ -65,3 +65,29 @@ const CATEGORIES = [
     ],
   },
 ];
+
+// Illustrations from jw.org "My Book of Bible Stories" (hotlinked from jw.org's image CDN).
+// One pool per category (same order as CATEGORIES); a random one is shown on each clue card.
+const IMG_CDN = "https://cms-imgp.jw-cdn.org/img/p/";
+const STORY_BASE = "https://www.jw.org/en/library/books/bible-stories/";
+const im = (id, path, title) => ({ url: `${IMG_CDN}${id}/univ/art/${id}_univ_lsr_md.jpg`, page: STORY_BASE + path + "/", title });
+const IMAGES = [
+  [ im(1101978081, "2/baby-moses", "How Baby Moses Was Saved"), im(1101978082, "2/moses-egypt", "Why Moses Ran Away"),
+    im(1101978083, "2/the-burning-bush", "The Burning Bush"), im(1101978084, "2/moses-and-aaron", "Moses and Aaron See Pharaoh"),
+    im(1101978085, "2/10-plagues", "The 10 Plagues"), im(1101978086, "2/moses-red-sea", "Crossing the Red Sea"),
+    im(1101978089, "3/ten-commandments", "Jehovah Gives His Laws"), im(1101978093, "3/aarons-rod", "Aaron's Rod Grows Flowers") ],
+  [ im(1101978061, "1/noahs-ark", "Noah Builds an Ark"), im(1101978062, "1/the-great-flood", "The Great Flood"),
+    im(1101978064, "2/the-first-rainbow", "The First Rainbow"), im(1101978060, "1/giants-in-the-earth", "Giants in the Earth") ],
+  [ im(1101978113, "4/david-and-goliath", "David and Goliath"), im(1101978111, "4/king-saul", "Saul, Israel's First King"),
+    im(1101978112, "4/david-king-of-israel", "God Chooses David"), im(1101978118, "4/king-solomon", "Wise King Solomon"),
+    im(1101978119, "4/solomons-temple", "Solomon Builds the Temple"), im(1101978116, "4/david-becomes-king", "David Is Made King") ],
+  [ im(1101978125, "4/jonah-big-fish", "Jonah and the Big Fish"), im(1101978123, "4/prophet-elijah", "Elijah"),
+    im(1101978121, "4/jezebel-ahab", "Jezebel, a Wicked Queen"), im(1101978129, "4/prophet-jeremiah", "A Man Who Is Not Afraid"),
+    im(1101978126, "4/isaiah-prophecy", "God Promises a Paradise") ],
+  [ im(1101978066, "2/abraham-friend-of-god", "Abraham, a Friend of God"), im(1101978065, "2/tower-of-babel", "Men Build a Big Tower"),
+    im(1101978080, "2/israelites-in-egypt", "A Bad King Rules Egypt"), im(1101978100, "3/walls-of-jericho", "The Walls of Jericho"),
+    im(1101978131, "4/jerusalem-temple", "Jerusalem Is Destroyed"), im(1101978130, "4/king-nebuchadnezzar", "Four Boys in Babylon") ],
+  [ im(1101978166, "7/road-to-damascus", "On the Road to Damascus"), im(1101978171, "7/paul-in-rome", "Paul in Rome"),
+    im(1101978170, "7/paul-shipwrecked", "Shipwrecked on an Island"), im(1101978138, "5/queen-esther", "Mordecai and Esther"),
+    im(1101978135, "5/daniel-lions-den", "Daniel in the Lions' Pit"), im(1101978105, "3/ruth-and-naomi", "Ruth and Naomi") ],
+];
