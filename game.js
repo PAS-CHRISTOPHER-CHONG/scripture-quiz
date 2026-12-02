@@ -52,7 +52,9 @@ function openClue(col, row) {
   $("answer").classList.add("hidden");
   $("right").classList.add("hidden");
   $("wrong").classList.add("hidden");
+  GameAudio.unlock();
   if (isDD) {
+    GameAudio.dailyDouble();
     const max = Math.max(state.score, 1000);
     $("maxwager").textContent = "$" + max;
     $("wager").max = max;
@@ -61,6 +63,8 @@ function openClue(col, row) {
     $("clue").textContent = "";
     $("reveal").classList.add("hidden");
   } else {
+    GameAudio.pick();
+    GameAudio.think();
     $("dd").classList.add("hidden");
     $("clue").textContent = state.current.clue.clue;
     $("reveal").classList.remove("hidden");
@@ -75,6 +79,7 @@ function lockWager() {
   if (w > max) w = max;
   state.wager = w;
   $("dd").classList.add("hidden");
+  GameAudio.think();
   $("clue").textContent = state.current.clue.clue;
   $("reveal").classList.remove("hidden");
 }
@@ -82,6 +87,7 @@ function lockWager() {
 function reveal() {
   if (!state.open || state.revealed || (state.current.isDD && state.wager === null)) return;
   state.revealed = true;
+  GameAudio.stopThink();
   const c = state.current.clue;
   $("response").textContent = c.response;
   const a = $("srclink");
@@ -99,6 +105,7 @@ function grade(ok) {
   const amt = isDD ? state.wager : value;
   state.score += ok ? amt : -amt;
   ok ? state.correct++ : state.missed++;
+  ok ? GameAudio.correct() : GameAudio.wrong();
   state.used.add(col + "," + row);
   state.open = false;
   $("modal").classList.add("hidden");
@@ -114,6 +121,7 @@ function finish() {
   $("final").classList.toggle("neg", state.score < 0);
   $("summary").textContent = state.correct + " correct, " + state.missed + " missed.";
   $("end").classList.remove("hidden");
+  setTimeout(() => GameAudio.fanfare(), 700);
 }
 
 $("reveal").onclick = reveal;
@@ -131,8 +139,13 @@ document.addEventListener("keydown", (e) => {
   else if (k === "y") grade(true);
   else if (k === "n") grade(false);
   else if (k === "escape" && !(state.current.isDD && state.wager === null) && !state.revealed) {
-    state.open = false; $("modal").classList.add("hidden");
+    state.open = false; GameAudio.stopThink(); $("modal").classList.add("hidden");
   }
 });
+
+const muteBtn = $("mute");
+const syncMute = () => { muteBtn.textContent = GameAudio.isMuted() ? "🔇" : "🔊"; };
+muteBtn.onclick = () => { GameAudio.toggle(); syncMute(); };
+syncMute();
 
 newGame();
